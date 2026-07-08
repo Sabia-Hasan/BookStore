@@ -3,8 +3,11 @@ import { Link } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import axios from "axios";
 import toast from "react-hot-toast";
+import { useAuth } from "../context/AuthProvider";
 
 function Login() {
+  const [, setAuthUser] = useAuth();
+
   const {
     register,
     handleSubmit,
@@ -19,15 +22,13 @@ function Login() {
 
     try {
       const res = await axios.post(
-        //`http://localhost:4001/user/login`,
         `${import.meta.env.VITE_API_URL}/user/login`,
         userInfo
       );
-      //console.log(res.data);
-      console.log("LOGIN RESPONSE:", res.data);
 
       if (res.data) {
         toast.success("Logged in Successfully");
+
         localStorage.setItem(
           "Users",
           JSON.stringify(res.data.user)
@@ -37,13 +38,10 @@ function Login() {
           "token",
           res.data.token
         );
-        console.log(localStorage.getItem("token"));
+
+        setAuthUser(res.data.user);
 
         document.getElementById("my_modal_3").close();
-
-        //setTimeout(() => {
-          //window.location.reload();
-        //}, 1000);
       }
     } catch (err) {
       if (err.response) {
@@ -58,7 +56,6 @@ function Login() {
     <dialog id="my_modal_3" className="modal">
       <div className="modal-box">
         <form onSubmit={handleSubmit(onSubmit)}>
-          {/* Close Button */}
           <button
             type="button"
             className="btn btn-sm btn-circle btn-ghost absolute right-2 top-2"
@@ -71,7 +68,6 @@ function Login() {
 
           <h3 className="font-bold text-lg">Login</h3>
 
-          {/* Email */}
           <div className="mt-4 space-y-2">
             <span>Email</span>
             <br />
@@ -89,7 +85,6 @@ function Login() {
             )}
           </div>
 
-          {/* Password */}
           <div className="mt-4 space-y-2">
             <span>Password</span>
             <br />
@@ -107,7 +102,6 @@ function Login() {
             )}
           </div>
 
-          {/* Buttons */}
           <div className="flex justify-around mt-6 items-center">
             <button
               type="submit"

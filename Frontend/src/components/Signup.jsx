@@ -1,3 +1,4 @@
+import { useAuth } from "../context/AuthProvider";
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import Login from "./Login";
@@ -7,6 +8,7 @@ import toast from "react-hot-toast";
 
 function Signup() {
   const location = useLocation();
+  const [, setAuthUser] = useAuth();
   const navigate = useNavigate();
   const from = location.state?.from?.pathname || "/";
 
@@ -37,6 +39,7 @@ function Signup() {
           "Users",
           JSON.stringify(res.data.user)
         );
+        setAuthUser(res.data.user);
 
         localStorage.setItem(
           "token",
