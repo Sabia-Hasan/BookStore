@@ -14,7 +14,8 @@ function PdfReader() {
   const fetchBook = async () => {
     try {
       const res = await axios.get(
-        `http://localhost:4001/book/${id}`
+        //`http://localhost:4001/book/${id}`
+        `${import.meta.env.VITE_API_URL}/book/${id}`
       );
 
       setBook(res.data);

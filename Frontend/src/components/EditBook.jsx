@@ -49,7 +49,8 @@ function EditBook() {
 
       const res =
         await axios.get(
-          `http://localhost:4001/book/${id}`
+          //`http://localhost:4001/book/${id}`
+          `${import.meta.env.VITE_API_URL}/book/${id}`
         );
 
       setFormData(res.data);
@@ -124,7 +125,7 @@ function EditBook() {
       }
 
       await axios.put(
-        `http://localhost:4001/book/${id}`,
+        `${import.meta.env.VITE_API_URL}/book/${id}`,
         data
       );
 

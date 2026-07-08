@@ -32,7 +32,8 @@ function Course() {
   const fetchBooks = async () => {
   try {
     const res = await axios.get(
-      "http://localhost:4001/book"
+      //"http://localhost:4001/book"
+      `${import.meta.env.VITE_API_URL}/book`
     );
 
     setBooks(res.data);

@@ -19,7 +19,8 @@ function Login() {
 
     try {
       const res = await axios.post(
-        "http://localhost:4001/user/login",
+        //`http://localhost:4001/user/login`,
+        `${import.meta.env.VITE_API_URL}/user/login`,
         userInfo
       );
       //console.log(res.data);

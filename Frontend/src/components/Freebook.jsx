@@ -12,7 +12,10 @@ function Freebook() {
   useEffect(() => {
     const getBook = async () => {
       try {
-        const res = await axios.get("http://localhost:4001/book/free");
+        //const res = await axios.get("http://localhost:4001/book/free");
+        const res = await axios.get(
+          `${import.meta.env.VITE_API_URL}/book/free`
+        );            
         setBook(res.data);
       } catch (error) {
         console.log(error);

@@ -9,7 +9,8 @@ function AdminDashboard() {
     const fetchBooks = async () => {
         try {
             const res = await axios.get(
-                "http://localhost:4001/book"
+                //"http://localhost:4001/book"
+                `${import.meta.env.VITE_API_URL}/book`
             );
 
             setBooks(res.data);
@@ -31,7 +32,8 @@ function AdminDashboard() {
 
         try {
             await axios.delete(
-                `http://localhost:4001/book/${id}`
+                //`http://localhost:4001/book/${id}`
+                `${import.meta.env.VITE_API_URL}/book/${id}`
             );
 
             toast.success("Book Deleted");

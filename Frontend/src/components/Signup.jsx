@@ -25,7 +25,8 @@ function Signup() {
 
     try {
       const res = await axios.post(
-        "http://localhost:4001/user/signup",
+        //`http://localhost:4001/user/signup`,
+        `${import.meta.env.VITE_API_URL}/user/signup`,
         userInfo
       );
       console.log(res.data);
