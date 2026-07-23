@@ -1,7 +1,8 @@
+import { NavLink, Link, useNavigate } from "react-router-dom";
 import { useWishlist } from "../context/WishlistProvider";
 import { useCart } from "../context/CartProvider";
 import React, { useEffect, useState } from "react";
-import { NavLink, Link } from "react-router-dom";
+//import { NavLink, Link } from "react-router-dom";
 import Login from "./Login";
 import Logout from "./Logout";
 import { useAuth } from "../context/AuthProvider";
@@ -10,6 +11,7 @@ function Navbar() {
   const { cart } = useCart();
   const { wishlist } = useWishlist();
   const [authUser] = useAuth();
+  const navigate = useNavigate();
 
   const [theme, setTheme] = useState(
     localStorage.getItem("theme") || "light"
@@ -152,7 +154,79 @@ function Navbar() {
 
 {/* Login */}
 {authUser ? (
-  <Logout />
+  <div className="dropdown dropdown-end">
+
+    <div
+      tabIndex={0}
+      role="button"
+      className="w-10 h-10 rounded-full bg-pink-500 text-white
+      flex items-center justify-center cursor-pointer
+      font-bold text-lg"
+    >
+      {authUser.fullname
+        ?.split(" ")
+        .map((word) => word[0])
+        .join("")
+        .substring(0, 2)
+        .toUpperCase()}
+    </div>
+
+    <ul
+      tabIndex={0}
+      className="dropdown-content menu bg-base-100 dark:bg-slate-800 rounded-box z-[1] w-64 p-3 shadow mt-3"
+    >
+
+      <li className="pointer-events-none mb-2">
+        <span className="font-bold text-base">
+          {authUser.fullname}
+        </span>
+
+        <span className="text-xs opacity-70">
+          {authUser.email}
+        </span>
+      </li>
+
+      <div className="divider my-1"></div>
+
+      <li>
+        <button onClick={() => navigate("/profile")}>
+          👤 My Profile
+        </button>
+      </li>
+
+      <li>
+        <button onClick={() => navigate("/wishlist")}>
+          ❤️ Wishlist
+        </button>
+      </li>
+
+      <li>
+        <button onClick={() => navigate("/cart")}>
+          🛒 Cart
+        </button>
+      </li>
+
+      {authUser.role === "admin" && (
+        <li>
+          <button
+            onClick={() =>
+              navigate("/admin/dashboard")
+            }
+          >
+            🛠 Admin Dashboard
+          </button>
+        </li>
+      )}
+
+      <div className="divider my-1"></div>
+
+      <li>
+        <Logout />
+      </li>
+
+    </ul>
+
+  </div>
 ) : (
   <>
     <button
@@ -166,8 +240,7 @@ function Navbar() {
 
     <Login />
   </>
-)}
-          </div>
+)}          </div>
         </div>
 
         {/* Mobile Links */}
