@@ -1,3 +1,11 @@
+# 📚 BookStore - MERN Stack Application
+
+![React](https://img.shields.io/badge/React-19-blue)
+![Node.js](https://img.shields.io/badge/Node.js-Express-green)
+![MongoDB](https://img.shields.io/badge/MongoDB-Atlas-brightgreen)
+![Vercel](https://img.shields.io/badge/Frontend-Vercel-black)
+![Render](https://img.shields.io/badge/Backend-Render-blue)
+![License](https://img.shields.io/badge/License-MIT-yellow)
 # 📚 BookStore – Full Stack MERN Book Management System
 
 A full-stack Book Management System built using the MERN Stack.
@@ -15,7 +23,6 @@ The project integrates MongoDB Atlas, Cloudinary, Supabase Storage, JWT Authenti
 https://book-store-amber-zeta.vercel.app
 
 ### Backend API
-
 https://bookstore-backend-f2ww.onrender.com
 ---
 
@@ -347,3 +354,84 @@ MongoDB Atlas
 Cloudinary   Supabase
 Images       PDFs
 ```
+# 📸 Application Preview
+
+| Home | Books |
+|------|-------|
+| ![](Frontend/public/screenshots/home.png) | ![](Frontend/public/screenshots/books.png) |
+
+| Login | Signup |
+|------|-------|
+| ![](Frontend/public/screenshots/login.png) | ![](Frontend/public/screenshots/signup.png) |
+
+| Wishlist | Cart |
+|------|-------|
+| ![](Frontend/public/screenshots/wishlist.png) | ![](Frontend/public/screenshots/cart.png) |
+
+| PDF Reader | Profile |
+|------|-------|
+| ![](Frontend/public/screenshots/pdf-reader.png) | ![](Frontend/public/screenshots/profile.png) |
+
+| Contact | Admin Dashboard |
+|------|-------|
+| ![](Frontend/public/screenshots/contact.png) | ![](Frontend/public/screenshots/admin-dashboard.png) |
+
+| Add Book | Edit Book |
+|------|-------|
+| ![](Frontend/public/screenshots/add-book.png) | ![](Frontend/public/screenshots/edit-book.png) |
+
+| Mobile View |
+|-------------|
+| ![](Frontend/public/screenshots/mobile-view.png) |
+# 🚧 Challenges Faced
+
+While building this project, I encountered several real-world development challenges:
+
+- Implementing secure JWT Authentication.
+- Deploying the frontend on Vercel and backend on Render.
+- Configuring CORS between frontend and backend.
+- Managing environment variables securely.
+- Uploading book cover images using Cloudinary.
+- Uploading and serving PDF files using Supabase Storage.
+- Implementing responsive layouts for desktop and mobile devices.
+- Managing global state using React Context API.
+- Designing an Admin Dashboard for book management.
+- Debugging deployment and routing issues in production.
+
+Each challenge helped me gain practical experience in full-stack application development.
+# 📚 What I Learned
+
+Through this project, I gained hands-on experience with:
+
+- Building scalable MERN Stack applications.
+- Designing RESTful APIs using Express.js.
+- JWT Authentication and protected routes.
+- MongoDB Atlas database management.
+- Cloudinary image upload integration.
+- Supabase Storage for PDF management.
+- React Context API for state management.
+- Responsive UI development using Tailwind CSS.
+- Full-stack deployment using Vercel and Render.
+- Debugging production-level deployment issues.
+- # 🚀 Future Improvements
+
+Some features planned for future versions include:
+
+- ⭐ Book Ratings & Reviews
+- 💳 Online Payment Gateway
+- 📦 Order History
+- 📈 Admin Analytics Dashboard
+- 📚 Personalized Book Recommendations
+- 🔍 Advanced Search Filters
+- 🌐 Multi-language Support
+- 📱 Progressive Web App (PWA)
+- # 👩‍💻 Author
+
+**Sabia Hasan**
+
+- GitHub: https://github.com/Sabia-Hasan
+- LinkedIn: https://www.linkedin.com/in/sabia-hasan
+- Email: sabiahasan1308@gmail.com
+- # 📄 License
+
+This project is licensed under the MIT License.
