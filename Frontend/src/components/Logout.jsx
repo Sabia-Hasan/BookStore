@@ -1,9 +1,9 @@
 import React from "react";
+import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthProvider";
 import toast from "react-hot-toast";
-import { useNavigate } from "react-router-dom";
 
-function Logout() {
+function Logout({ dropdown = false }) {
   const [, setAuthUser] = useAuth();
   const navigate = useNavigate();
 
@@ -16,20 +16,31 @@ function Logout() {
 
       toast.success("Logged out successfully");
 
-      setTimeout(() => {
-        navigate("/");
-      }, 800);
+      navigate("/");
     } catch (error) {
-      toast.error("Error: " + error.message);
+      toast.error("Error: " + error);
     }
   };
-return (
-  <button
-    onClick={handleLogout}
-    className="w-full text-left"
-  >
-    🚪 Logout
-  </button>
-);}
+
+  if (dropdown) {
+    return (
+      <button
+        onClick={handleLogout}
+        className="w-full text-left"
+      >
+        🚪 Logout
+      </button>
+    );
+  }
+
+  return (
+    <button
+      className="px-3 py-2 bg-red-500 text-white rounded-md"
+      onClick={handleLogout}
+    >
+      Logout
+    </button>
+  );
+}
 
 export default Logout;

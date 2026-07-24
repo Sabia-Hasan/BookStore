@@ -1,3 +1,4 @@
+import Profile from "./profile/Profile";
 import NotFound from "./components/NotFound";
 import PdfReader from "./components/PdfReader";
 import AdminRoute from "./components/AdminRoute";
@@ -66,7 +67,12 @@ function App() {
             )
           }
         />
-        <Route path="/book/:id/read" element={<PdfReader />}/>
+
+        <Route
+          path="/profile"
+          element={<Profile />}
+        />
+        <Route path="/book/:id/read" element={<PdfReader />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
